@@ -1,0 +1,6 @@
+{
+  "name": "Roblox ME",
+  "description": "Online Middle East social gaming hub with regional servers, custom Arabic localization, Moments, Friends, Chat, and Parental Controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

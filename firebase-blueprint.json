@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Roblox Middle East user account profile, regional server preference, Arabic localization dialect, and parental control settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Public player display name." },
+        "handle": { "type": "string", "description": "Unique @handle for Middle East community." },
+        "preferredRegion": {
+          "type": "string",
+          "enum": ["riyadh", "dubai", "doha", "cairo", "amman", "casablanca"],
+          "description": "Selected Middle East regional server."
+        },
+        "localizationMode": {
+          "type": "string",
+          "enum": ["ar_msa", "ar_gulf", "ar_egypt", "en"],
+          "description": "Custom Arabic dialect or English localization."
+        },
+        "contentFilterLevel": {
+          "type": "string",
+          "enum": ["unrestricted", "teen", "family"],
+          "description": "Content restriction setting managed in Parental Controls."
+        },
+        "chatFreedomEnabled": { "type": "boolean", "description": "Whether unrestricted Middle East regional chat is enabled." },
+        "voiceChatEnabled": { "type": "boolean", "description": "Whether spatial/regional voice chat is enabled." },
+        "dailySpendLimit": { "type": "integer", "description": "Daily ME Coin spending cap." },
+        "meCoins": { "type": "integer", "description": "User ME Coin virtual balance." },
+        "equippedAccessory": { "type": "string", "description": "Currently equipped avatar item key." },
+        "birthDate": { "type": "string", "description": "Optional date of birth string." },
+        "gender": { "type": "string", "enum": ["male", "female", "unspecified"], "description": "Optional gender selection." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "displayName", "handle", "preferredRegion", "localizationMode",
+        "contentFilterLevel", "chatFreedomEnabled", "voiceChatEnabled",
+        "dailySpendLimit", "meCoins", "equippedAccessory", "createdAt", "updatedAt"
+      ]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "A user's online Middle East friend entry with live activity and trusted flag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "friendHandle": { "type": "string", "description": "Friend handle." },
+        "displayName": { "type": "string", "description": "Friend display name." },
+        "presenceStatus": { "type": "string", "enum": ["online", "playing", "offline"] },
+        "currentExperience": { "type": "string", "description": "Active experience title or status." },
+        "serverRegion": { "type": "string", "enum": ["riyadh", "dubai", "doha", "cairo", "amman", "casablanca"] },
+        "trusted": { "type": "boolean", "description": "Whether the friend is marked trusted." },
+        "avatarTheme": { "type": "string", "description": "Visual avatar preset key." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "friendHandle", "displayName", "presenceStatus",
+        "currentExperience", "serverRegion", "trusted", "avatarTheme", "createdAt", "updatedAt"
+      ]
+    },
+    "AvatarInventoryItem": {
+      "title": "AvatarInventoryItem",
+      "description": "Avatar customization item owned or equipped by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemKey": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "priceCoins": { "type": "integer" },
+        "equipped": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemKey", "titleAr", "priceCoins", "equipped", "createdAt", "updatedAt"]
+    },
+    "RegionalExperience": {
+      "title": "RegionalExperience",
+      "description": "Online game or custom community server hosted on a Middle East regional server.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "serverRegion": { "type": "string", "enum": ["riyadh", "dubai", "doha", "cairo", "amman", "casablanca"] },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "ratingLabel": { "type": "string" },
+        "likePercent": { "type": "integer" },
+        "activePlayers": { "type": "integer" },
+        "visitsCount": { "type": "integer" },
+        "voiceEnabled": { "type": "boolean" },
+        "unfilteredChat": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bannerKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "ownerName", "title", "description", "category", "serverRegion",
+        "visibility", "ratingLabel", "likePercent", "activePlayers", "visitsCount",
+        "voiceEnabled", "unfilteredChat", "featured", "bannerKey", "createdAt", "updatedAt"
+      ]
+    },
+    "MomentClip": {
+      "title": "MomentClip",
+      "description": "Short gameplay moment clip shared on the Middle East feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "verifiedAuthor": { "type": "boolean" },
+        "caption": { "type": "string" },
+        "speechBubble": { "type": "string" },
+        "experienceId": { "type": "string" },
+        "experienceTitle": { "type": "string" },
+        "serverRegion": { "type": "string", "enum": ["riyadh", "dubai", "doha", "cairo", "amman", "casablanca"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "sceneTheme": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "verifiedAuthor", "caption", "speechBubble",
+        "experienceId", "experienceTitle", "serverRegion", "visibility",
+        "likesCount", "commentsCount", "sharesCount", "sceneTheme", "createdAt", "updatedAt"
+      ]
+    },
+    "RegionalChatMessage": {
+      "title": "RegionalChatMessage",
+      "description": "Real-time online chat message in a Middle East regional channel or direct chat.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "channelId": { "type": "string" },
+        "scope": { "type": "string", "enum": ["regional", "direct"] },
+        "serverRegion": { "type": "string", "enum": ["riyadh", "dubai", "doha", "cairo", "amman", "casablanca"] },
+        "text": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderId", "senderName", "channelId", "scope",
+        "serverRegion", "text", "participantUids", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile, regional server selection, localization dialect, and parental controls."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Owner-scoped friends list with presence and trust settings."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/AvatarInventoryItem" },
+      "description": "Owner-scoped avatar catalog inventory."
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/RegionalExperience" },
+      "description": "Middle East regional servers and playable experiences."
+    },
+    "/moments/{momentId}": {
+      "schema": { "$ref": "#/entities/MomentClip" },
+      "description": "Online community Moments video/clip highlights."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RegionalChatMessage" },
+      "description": "Real-time regional and direct chat messages."
+    }
+  }
+}
